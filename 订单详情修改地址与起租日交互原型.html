@@ -110,7 +110,7 @@ body:has(#prd[open]){overflow:hidden}
 <div class="scope">美团小程序　｜　支付宝闪租</div>
 <p class="intro">商家接单前，美团小程序和支付宝闪租用户均可在订单详情页修改收货地址和起租日。</p>
 <h2>适用范围与修改权限</h2>
-<b>以商家实际接单状态为准</b><p>进入订单详情、打开修改页面和提交修改时，均需核对订单状态。即使页面显示“待发货”，只要订单有效且商家尚未接单，仍可按剩余次数修改。已取消订单不展示修改入口。</p>
+<b>以商家实际接单状态为准</b><p>进入订单详情、打开修改页面和提交修改时，均需核对订单状态。即使页面显示“待发货”，只要订单有效且商家尚未接单，仍可按剩余次数修改。</p>
 <b>接单后</b><p>待发货提示语始终为“平台正在准备商品，尽快为您发货。”商家未接单时，符合条件的修改入口仍为绿色，可正常修改。商家接单后，“修改”和“修改起租日”显示为灰色，点击后弹窗提示该信息已无法自行修改，并提供“联系商家”按钮。商家按原业务规则处理。</p>
 <h2>订单详情页入口</h2>
 <b>收货地址</b><p>在收货人手机号右侧展示“修改”。点击后进入地址管理页。修改成功后，地址卡直接展示新收货信息，商家接单前仍可再次更换地址。</p>
@@ -129,12 +129,11 @@ body:has(#prd[open]){overflow:hidden}
 <ul><li>第 1 期由 2026-10-25 至 2026-11-24 调整为 2026-10-28 至 2026-11-27。</li><li>第 2 期由 2026-11-25 至 2026-12-24 调整为 2026-11-28 至 2026-12-27。</li></ul>
 <b>展示与核对</b><p>小程序订单详情、账单页与运营后台应展示一致的租期。在运营后台进入“资产 → 账单管理 → 租赁账单”，按订单编号查询，在“账单信息”栏核对各期的期次和租期起止日期。</p>
 <b>应还款日期同步</b><p>起租日提前或推迟时，所有关联租赁账单（含已支付、待支付及待生成账单）均按原还款规则，依据新租期重新计算各期应还款日期。小程序与运营后台同步展示新日期。以上例中每期首日为应还款日，第 1 期由 2026-10-25 调整为 2026-10-28，第 2 期由 2026-11-25 调整为 2026-11-28。</p><b>支付信息</b><p>修改租期不改变已有支付状态、实际还款时间或支付流水，不重复扣款。</p>
-<h2>取消订单与异常处理</h2>
-<b>取消前引导</b><p>“租期问题”仅作为取消原因，所有渠道的取消流程均不提供改期入口。选择“收货地址填写错误”且商家未接单时，可直接修改地址。修改成功后返回订单详情，订单保持有效。用户也可继续取消。</p>
+<h2>编辑期间商家接单</h2>
 <b>提交时商家已接单</b><p>拦截本次修改，保留原订单信息，刷新权限并提示联系商家。</p>
 <h2>验收场景</h2>
 <b>修改地址</b><p>未接单时更换本单地址，核对详情页收货信息及绿色“修改”入口。未选择新地址直接返回时，订单地址保持原值。</p>
-<b>修改起租日</b><p>美团和支付宝闪租从详情页选择跨月日期，确认后租期和金额保持不变，点击灰色按钮应提示改期次数已用完，不能再次打开日历，地址仍可修改。选择“租期问题”时，无论是否改过起租日，均不展示改期操作。</p>
+<b>修改起租日</b><p>美团和支付宝闪租从详情页选择跨月日期，确认后租期和金额保持不变，点击灰色按钮应提示改期次数已用完，不能再次打开日历，地址仍可修改。</p>
 <b>核对关联账单</b><p>分别验证单期、多期订单提前和推迟起租的情况。按订单编号逐期核对小程序和后台，检查首期、后续各期及新生成账单的起止日期及应还款日期，覆盖跨月、月末和跨年。确认各期金额和支付记录未变。模拟其中一期更新失败，确认订单与全部账单仍显示原租期，各期应还款日期保持原值，用户可重新提交。</p>
 <b>接单状态变化</b><p>商家接单后核对待发货提示语，分别点击灰色地址和起租日入口，确认只弹出联系商家的提示，不进入编辑页。打开地址列表或日历后模拟商家接单，再点击“使用”或“确认”。订单应保留原值，本次操作不产生新的修改标签。</p>
 </div></div></div></dialog>
@@ -160,30 +159,30 @@ section.className=['mt','flash'][i]
 main.append(section)
 section.innerHTML=`<nav><strong><i>${mt?'美团':'支'}</i>${name}</strong><div class="switch"></div></nav><article><div class="scroll"></div><footer></footer></article>`
 const $=s=>section.querySelector(s),phone=$('article'),scroll=$('.scroll')
-let accepted=false,canceled=false,start=shift(base,[10,2][i]),addr=[mt?'张艺鸿':'陈琪','13800138000','广东省广州市黄埔区',mt?'科学大道18号':'科学大道18号芯大厦'],draft,month,reason='',mode='',reminded=false
+let accepted=false,start=shift(base,[10,2][i]),addr=[mt?'张艺鸿':'陈琪','13800138000','广东省广州市黄埔区',mt?'科学大道18号':'科学大道18号芯大厦'],draft,month,mode='',reminded=false
 
 let dateChanged=false
 
 const earliest=shift(today,flash?2:3)
-const editable=()=>!accepted&&!canceled
+const editable=()=>!accepted
 const line=(k,v)=>`<div class="line">${k}<span>${v}</span></div>`
-const edit=(k,t)=>{const locked=accepted||(k==='date'&&dateChanged);return canceled?'':btn(locked?'locked'+k:k,t+icon('right'),locked?'edit locked':'edit')}
+const edit=(k,t)=>{const locked=accepted||(k==='date'&&dateChanged);return btn(locked?'locked'+k:k,t+icon('right'),locked?'edit locked':'edit')}
 function render(){
-$('.switch').innerHTML=['未接单','已接单'].map((v,j)=>btn('state'+j,v,+accepted===j?'on':'',canceled?'disabled':'')).join('')
+$('.switch').innerHTML=['未接单','已接单'].map((v,j)=>btn('state'+j,v,+accepted===j?'on':'')).join('')
 const end=shift(start,days-1),receive=shift(start,-1),back=shift(end,1)
 const dates=mt?`<div class="dates">${[start,end].map((d,j)=>`${j?'<em>'+days+'天</em>':''}<div>${icon('cal')}<span><b>预计${j?'归还':'起租'}日</b><br>${d}</span></div>`).join('')}</div>`:`<div class="timeline">${['签收','起租',days+'天','到期','归还'].map((v,j)=>'<div>'+(j===2?'<em>'+v+'</em>':'<b>'+v+'</b><span>'+[short(receive),start,'',end,short(back)][j]+'</span>')+'</div>').join('')}</div>`
 scroll.innerHTML=`<div class="top">${btn('back',icon('left'),'back','aria-label="返回"')}${mt?'':'<div><span class="star">'+(flash?'☆':'★')+'</span><span class="capsule">••• │ ◉</span></div>'}</div>
-<h2>${icon(flash||accepted?'box':'doc')}${canceled?'已取消':flash||accepted?'待发货':'待审核'}</h2>
-<div class="desc">${canceled?'订单已取消。':accepted||flash?'平台正在准备商品，尽快为您发货。':'订单预计会在48小时内审核发货，请您保持电话畅通。'}</div>
-${flash&&!canceled?'<div class="card progress">'+['提交成功','完成认证','订单审核','商家发货'].map(s=>'<div><b>✓</b>'+s+'</div>').join('')+'</div>':''}
+<h2>${icon(flash||accepted?'box':'doc')}${flash||accepted?'待发货':'待审核'}</h2>
+<div class="desc">${accepted||flash?'平台正在准备商品，尽快为您发货。':'订单预计会在48小时内审核发货，请您保持电话畅通。'}</div>
+${flash?'<div class="card progress">'+['提交成功','完成认证','订单审核','商家发货'].map(s=>'<div><b>✓</b>'+s+'</div>').join('')+'</div>':''}
 <div class="card address">${icon('pin')}<div class="grow"><div class="row"><b style="overflow-wrap:anywhere">${escapeText(addr[0])}　${addr[1].slice(0,3)}****${addr[1].slice(-4)}</b>${edit('address','修改')}</div><p>${escapeText(addr[2]+addr[3])}</p></div></div>
-${flash&&!canceled?`<div class="card shipping"><b>${icon('truck')}　预计${short(receive)} 14点前发货</b><div class="muted">此为预估时效，如超时未发货，可提醒商家发货。</div></div>`:''}
+${flash?`<div class="card shipping"><b>${icon('truck')}　预计${short(receive)} 14点前发货</b><div class="muted">此为预估时效，如超时未发货，可提醒商家发货。</div></div>`:''}
 <div class="card"><div class="product"><img src="data:image/png;base64,${photos[i]}" alt=""><div class="grow"><b>${['富士 instax mini 11 拍立得一次性成像相机','0709执法仪'][i]}</b><div class="muted">${['租完归还 / 可续租 | 挂绳 ×1 | 单机 | 1件','固定租期 | 浅灰色 | 4g | 1件'][i]}</div><strong>¥${price}.00/天</strong></div></div>
 <div class="row rental"><b>租期信息</b>${edit('date','修改起租日')}</div>${dates}
 ${flash?'<div class="notice">签收、归还日不计入租期。请于到期次日中午12点前归还，逾期将按天自动续租并生成账单。</div>':''}</div>
 
 <div class="card fees">${line('商品租金',money)+line('运费','¥0.00')+(mt?'':line('店铺优惠券','−¥0.00')+line('平台优惠券','−¥0.00'))+line('配送方式',(mt?'顺丰速运':'安世通快递')+' | 寄出包邮 | 归还自付')}<div class="total row"><b>合计</b><strong>${money}</strong></div></div><div class="card">备注</div>`
-$('footer').innerHTML=canceled?btn('contact','联系商家'):(flash?btn('more','更多','more'):'')+btn('contact','联系商家')+(flash?btn('remind',reminded?'已提醒':'提醒发货')+btn('bill','查看账单','','disabled'):'')
+$('footer').innerHTML=(flash?btn('more','更多','more','disabled'):'')+btn('contact','联系商家')+(flash?btn('remind',reminded?'已提醒':'提醒发货')+btn('bill','查看账单','','disabled'):'')
 }
 function close(){$('.mask')?.remove();mode='';scroll.inert=$('footer').inert=false}
 function toast(t){$('.toast')?.remove();const el=document.createElement('div');el.className='toast';el.role='status';el.textContent=t;phone.append(el);setTimeout(()=>el.remove(),2200)}
@@ -234,9 +233,6 @@ el.querySelector('small').textContent=day===draft?'起租日':day===arrival?'签
 $('.estimate b').textContent=draft
 $('.estimate div:last-child b').textContent=shift(draft,days-1)
 $('[data-act=saveDate]').disabled=draft===start
-}
-function cancellation(){
-sheet('cancel','请选择取消原因',['租期问题','收货地址填写错误','不想租了 / 计划有变','其他'].map((r,j)=>btn('why'+j,r+'<span>'+(reason===r?'◉':'○')+'</span>','choice '+(reason===r?'active':''))+(reason===r&&j===1&&editable()?'<div class="summary row">无需取消，可直接修改'+edit('address','修改地址')+'</div>':'')).join('')+btn('confirmCancel','继续取消订单','primary',reason?'':'disabled'))
 }
 const book=[addr,[addr[0],addr[1],'广东省广州市番禺区南村镇罗边新村','4号楼904房'],['林晓','13900001234','广东省深圳市龙华区民乐翠园','10栋2单元508'],[addr[0],addr[1],'广东省广州市荔湾区融穗华府南门','2栋1002']]
 let preferred=book[1],editing=null,last=addr,removing
@@ -292,7 +288,7 @@ return sheet('locked','商家已接单','<p>您已无法自行修改'+field+'，
 }
 if(a.startsWith('state')){
 accepted=a==='state1';render()
-if(mode==='cancel')cancellation()
+
 if(mode==='limit'&&accepted)close()
 if((mode==='blocked'||mode==='locked')&&!accepted)close()
 return
@@ -343,11 +339,7 @@ if(a==='saveDate'&&mode==='date'&&!dateChanged&&draft!==start&&draft>=earliest&&
 if(a==='contact')sheet('contact','联系商家','<p>请向商家提供订单信息和需要修改的内容。商家可按原有规则处理。</p>'+btn('close','我知道了','primary'))
 
 if(a==='remind'){reminded=true;b.textContent='已提醒';toast('已模拟提醒商家发货')}
-if(a==='more')sheet('more','更多操作',btn('cancel','取消订单','choice'))
-if(a==='cancel'){reason='';cancellation()}
-if(a.startsWith('why')){reason=b.firstChild.textContent;cancellation()}
-if(a==='confirmCancel')sheet('confirm','确认取消订单？','<p>取消后将无法恢复该订单。</p>'+btn('close','保留订单','choice')+btn('finish','确认取消订单','choice red'))
-if(a==='finish'){canceled=true;close();render();scroll.scrollTop=0}
+
 }
 render()
 }
