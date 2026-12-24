@@ -106,13 +106,13 @@ body:has(#prd[open]){overflow:hidden}
 <strong>产品需求文档</strong>
 <h2>订单收货地址与起租日修改</h2>
 <div class="scope">美团小程序　｜　支付宝快租　｜　支付宝闪租</div>
-<p class="intro">用户提交订单后，如果填错地址或行程有变，可在商家接单前直接调整收货地址或起租日，减少联系客服、取消订单和重新下单的次数。</p>
+<p class="intro">商家接单前，三个渠道均支持用户修改收货地址。仅美团小程序和支付宝闪租支持用户修改起租日。支付宝快租仅展示租期信息。</p>
 <h2>适用范围与修改权限</h2>
 <b>以商家实际接单状态为准</b><p>进入订单详情、打开修改页面和提交修改时，均需核对订单状态。即使页面显示“待发货”，只要订单有效且商家尚未接单，仍可按剩余次数修改。已取消订单不展示修改入口。</p>
 <b>接单后</b><p>隐藏用户自助修改入口，保留已生效的信息和“已修改”标签。用户可联系商家，商家继续按原业务规则处理。</p>
 <h2>订单详情页入口</h2>
 <b>收货地址</b><p>在收货人手机号右侧展示“修改”。点击后进入地址管理页。修改成功后，地址卡展示“已修改”，商家接单前仍可再次更换地址。</p>
-<b>租期信息</b><p>在商品卡的租期信息右侧展示“修改起租日”，用户可直接打开日历。美团保留预计起租日和归还日，支付宝保留签收、起租、到期、归还时间轴。</p>
+<b>租期信息</b><p>仅美团小程序和支付宝闪租在订单详情页的租期信息右侧展示“修改起租日”，用户可直接打开日历。美团保留预计起租日和归还日，支付宝保留签收、起租、到期、归还时间轴。</p>
 <h2>选择收货地址</h2>
 <b>核对当前订单</b><p>顶部展示本单当前收货人、脱敏手机号和完整地址，并提示“变更收货地址可能影响发货进度。”</p>
 <b>从地址簿替换</b><p>已保存地址优先展示。“上次”标签紧跟上次使用地址的手机号。与本单信息相同的地址不显示“使用”按钮。点击其他地址的“使用”，校验通过后返回订单详情并更新收货信息。</p>
@@ -120,11 +120,11 @@ body:has(#prd[open]){overflow:hidden}
 <b>新增收货地址</b><p>底部固定“添加收货地址”，支付宝另提供“获取支付宝地址”。填写姓名、11 位手机号码、定位地址和门牌号，门牌号最多 140 字。定位失败时可手动填写。保存后返回列表，新地址置顶，点击“使用”后才替换本单地址。</p>
 <b>地址卡操作</b><p>保留设置默认、编辑和删除。默认地址用于后续下单，删除前需确认。编辑、删除或设置默认均不直接改变本单收货信息。</p>
 <h2>选择起租日</h2>
-<b>修改次数</b><p>每笔订单允许用户成功修改起租日 1 次。日历顶部提示“本单起租日仅可修改 1 次，确认后无法再次修改。”关闭日历、选择原日期或提交失败均不消耗次数。</p>
+<b>修改次数</b><p>美团小程序和支付宝闪租每笔订单允许用户成功修改起租日 1 次。日历顶部提示“本单起租日仅可修改 1 次，确认后无法再次修改。”关闭日历、选择原日期或提交失败均不消耗次数。</p>
 <b>日期与费用</b><p>按商品和配送规则展示最早可选日期，更早日期置灰。选择新日期后联动预览物流、签收、起租和到期日期。租期天数、日租金和订单金额不变。按天计租时，到期日为新起租日加上原租期天数减 1 天。</p>
 <b>确认生效</b><p>点击“确认”后，系统同步更新订单与全部关联租赁账单的租期及各期应还款日期。成功后在租期信息处显示“已修改”，不再提供自助改期入口。地址和起租日的修改标记分别记录，互不影响。</p>
 <h2>关联账单租期同步</h2>
-<b>同步范围</b><p>以订单编号匹配该订单的全部租赁账单。已生成的各期账单（含已支付、待支付账单）同步更新租期。尚未生成的账单按更新后的租期计划生成。同一用户的其他订单不受影响。</p>
+<b>同步范围</b><p>美团小程序或支付宝闪租用户确认改期后，以订单编号匹配该订单的全部租赁账单。已生成的各期账单（含已支付、待支付账单）同步更新租期。尚未生成的账单按更新后的租期计划生成。同一用户的其他订单不受影响。</p>
 <b>各期起止日期</b><p>首期起租日与订单新起租日一致。多期订单以新起租日为基准，按原分期规则重新计算每期的起租日和到期日。相邻两期首尾衔接，末期到期日与订单到期日一致。订单租期、账单期数及各期金额保持不变。</p>
 <b>分期示例</b><p>按月分期的订单将起租日从 2026-10-25 调整到 2026-10-28，前两期账单同步调整如下。</p>
 <ul><li>第 1 期由 2026-10-25 至 2026-11-24 调整为 2026-10-28 至 2026-11-27。</li><li>第 2 期由 2026-11-25 至 2026-12-24 调整为 2026-11-28 至 2026-12-27。</li></ul>
@@ -132,11 +132,11 @@ body:has(#prd[open]){overflow:hidden}
 <b>应还款日期同步</b><p>起租日提前或推迟时，所有关联租赁账单（含已支付、待支付及待生成账单）均按原还款规则，依据新租期重新计算各期应还款日期。小程序与运营后台同步展示新日期。以上例中每期首日为应还款日，第 1 期由 2026-10-25 调整为 2026-10-28，第 2 期由 2026-11-25 调整为 2026-11-28。</p><b>支付信息</b><p>修改租期不改变已有支付状态、实际还款时间或支付流水，不重复扣款。</p>
 <b>同步失败</b><p>订单与关联账单全部同步成功后才提示修改成功。若任一期同步失败，保留原订单起租日、各期账单租期及原应还款日期，不消耗修改次数，提示“起租日修改失败，请稍后重试”。</p>
 <h2>取消订单与异常处理</h2>
-<b>取消前引导</b><p>在已有取消订单流程中，选择“租期问题”或“收货地址填写错误”后，仅当对应信息仍可修改时展示快捷入口。修改成功后返回订单详情，订单保持有效。用户也可继续取消。</p>
+<b>取消前引导</b><p>“租期问题”仅作为取消原因，所有渠道的取消流程均不提供改期入口。选择“收货地址填写错误”且商家未接单时，可直接修改地址。修改成功后返回订单详情，订单保持有效。用户也可继续取消。</p>
 <b>提交时商家已接单</b><p>拦截本次修改，保留原订单信息，刷新权限并提示联系商家。服务端提交时需同时校验接单状态和改期次数，避免重复提交。</p>
 <h2>验收场景</h2>
 <b>修改地址</b><p>未接单时，分别使用已保存地址和新增地址，核对详情页的地址及标签。仅编辑地址簿后返回，订单地址应保持原值。</p>
-<b>修改起租日</b><p>选取跨月日期，检查租期和金额保持不变。确认后再次查看详情及取消原因，两个位置均不能再次改期，地址仍可修改。</p>
+<b>修改起租日</b><p>支付宝快租订单详情仅支持修改地址，租期时间轴只读。美团和支付宝闪租从详情页选择跨月日期，确认后租期和金额保持不变，不能再次改期，地址仍可修改。选择“租期问题”时，无论是否改过起租日，均不展示改期操作。</p>
 <b>核对关联账单</b><p>分别验证单期、多期订单提前和推迟起租的情况。按订单编号逐期核对小程序和后台，检查首期、后续各期及新生成账单的起止日期及应还款日期，覆盖跨月、月末和跨年。确认各期金额和支付记录未变。模拟其中一期更新失败，确认订单与全部账单仍显示原租期，各期应还款日期保持原值，用户可重新提交。</p>
 <b>接单状态变化</b><p>打开地址列表或日历后模拟商家接单，再点击“使用”或“确认”。订单应保留原值，本次操作不产生新的修改标签。</p>
 </div></div></div></dialog>
@@ -163,6 +163,7 @@ main.append(section)
 section.innerHTML=`<nav><strong><i>${mt?'美团':'支'}</i>${name}</strong><div class="switch"></div></nav><article><div class="scroll"></div><footer></footer></article>`
 const $=s=>section.querySelector(s),phone=$('article'),scroll=$('.scroll')
 let accepted=false,canceled=false,start=shift(base,[10,3,2][i]),addr=[mt?'张艺鸿':'陈琪','13800138000','广东省广州市黄埔区',mt?'科学大道18号':'科学大道18号芯大厦'],draft,month,reason='',mode='',reminded=false
+const supportsDate=mt||flash
 let dateChanged=false,addressChanged=false
 const badge='<span class="changed">已修改</span>'
 const earliest=shift(today,flash?2:3)
@@ -175,12 +176,12 @@ const end=shift(start,days-1),receive=shift(start,-1),back=shift(end,1)
 const dates=mt?`<div class="dates">${[start,end].map((d,j)=>`${j?'<em>'+days+'天</em>':''}<div>${icon('cal')}<span><b>预计${j?'归还':'起租'}日</b><br>${d}</span></div>`).join('')}</div>`:`<div class="timeline">${['签收','起租',days+'天','到期','归还'].map((v,j)=>'<div>'+(j===2?'<em>'+v+'</em>':'<b>'+v+'</b><span>'+[short(receive),start,'',end,short(back)][j]+'</span>')+'</div>').join('')}</div>`
 scroll.innerHTML=`<div class="top">${btn('back',icon('left'),'back','aria-label="返回"')}${mt?'':'<div><span class="star">'+(flash?'☆':'★')+'</span><span class="capsule">••• │ ◉</span></div>'}</div>
 <h2>${icon(flash||accepted?'box':'doc')}${canceled?'已取消':flash||accepted?'待发货':'待审核'}${i===1&&editable()?'<small>🚀 加速审核中</small>':''}</h2>
-<div class="desc">${canceled?'订单已取消。':accepted?'商家已接单，如需修改收货地址或起租日，请联系商家。':flash?'平台正在准备商品，尽快为您发货。':'订单预计会在48小时内审核发货，请您保持电话畅通。'}</div>
+<div class="desc">${canceled?'订单已取消。':accepted&&!supportsDate?'商家已接单，如需修改收货地址，请联系商家。':accepted?'商家已接单，如需修改收货地址或起租日，请联系商家。':flash?'平台正在准备商品，尽快为您发货。':'订单预计会在48小时内审核发货，请您保持电话畅通。'}</div>
 ${flash&&!canceled?'<div class="card progress">'+['提交成功','完成认证','订单审核','商家发货'].map(s=>'<div><b>✓</b>'+s+'</div>').join('')+'</div>':''}
 <div class="card address">${icon('pin')}<div class="grow"><div class="row"><b style="overflow-wrap:anywhere">${escapeText(addr[0])}　${addr[1].slice(0,3)}****${addr[1].slice(-4)}</b>${addressChanged?badge:''}${edit('address','修改')}</div><p>${escapeText(addr[2]+addr[3])}</p></div></div>
 ${flash&&!canceled?`<div class="card shipping"><b>${icon('truck')}　预计${short(receive)} 14点前发货</b><div class="muted">此为预估时效，如超时未发货，可提醒商家发货。</div></div>`:''}
 <div class="card"><div class="product"><img src="data:image/png;base64,${photos[i]}" alt=""><div class="grow"><b>${['富士 instax mini 11 拍立得一次性成像相机','直播设备－无人机','0709执法仪'][i]}</b><div class="muted">${['租完归还 / 可续租 | 挂绳 ×1 | 单机 | 1件','固定租期 | 2 | 1件','固定租期 | 浅灰色 | 4g | 1件'][i]}</div><strong>¥${price}.00/天</strong></div></div>
-<div class="row rental"><b>租期信息</b>${dateChanged?badge:edit('date','修改起租日')}</div>${dates}
+<div class="row rental"><b>租期信息</b>${!supportsDate?'':dateChanged?badge:edit('date','修改起租日')}</div>${dates}
 ${flash?'<div class="notice">签收、归还日不计入租期。请于到期次日中午12点前归还，逾期将按天自动续租并生成账单。</div>':''}</div>
 ${i===1?'<div class="card row"><b>承租人</b><span style="color:#55af5e">✓ 个人</span></div>':''}
 <div class="card fees">${line('商品租金',money)+line('运费','¥0.00')+(mt?'':line('店铺优惠券','−¥0.00')+line('平台优惠券','−¥0.00'))+line('配送方式',(mt?'顺丰速运':'安世通快递')+' | 寄出包邮 | 归还自付')}<div class="total row"><b>合计</b><strong>${money}</strong></div></div><div class="card">备注</div>`
@@ -195,7 +196,7 @@ $('.close').focus({preventScroll:true})
 }
 function guard(){
 if(editable())return true
-sheet('blocked','商家已接单','<p>本次修改未保存。收货地址和起租日已不能自行修改，如需调整，请联系商家。</p>'+btn('contact','联系商家','primary'))
+sheet('blocked','商家已接单','<p>本次修改未保存。商家已接单，无法自行修改，如需调整，请联系商家。</p>'+btn('contact','联系商家','primary'))
 return false
 }
 function calendar(){
@@ -237,7 +238,7 @@ $('.estimate div:last-child b').textContent=shift(draft,days-1)
 $('[data-act=saveDate]').disabled=draft===start
 }
 function cancellation(){
-sheet('cancel','请选择取消原因',['租期问题','收货地址填写错误','不想租了 / 计划有变','其他'].map((r,j)=>btn('why'+j,r+'<span>'+(reason===r?'◉':'○')+'</span>','choice '+(reason===r?'active':''))+(reason===r&&j<2&&editable()&&(j||!dateChanged)?'<div class="summary row">无需取消，可直接修改'+edit(j?'address':'date',j?'修改地址':'修改起租日')+'</div>':'')).join('')+btn('confirmCancel','继续取消订单','primary',reason?'':'disabled'))
+sheet('cancel','请选择取消原因',['租期问题','收货地址填写错误','不想租了 / 计划有变','其他'].map((r,j)=>btn('why'+j,r+'<span>'+(reason===r?'◉':'○')+'</span>','choice '+(reason===r?'active':''))+(reason===r&&j===1&&editable()?'<div class="summary row">无需取消，可直接修改'+edit('address','修改地址')+'</div>':'')).join('')+btn('confirmCancel','继续取消订单','primary',reason?'':'disabled'))
 }
 const book=[addr,[addr[0],addr[1],'广东省广州市番禺区南村镇罗边新村','4号楼904房'],['林晓','13900001234','广东省深圳市龙华区民乐翠园','10栋2单元508'],[addr[0],addr[1],'广东省广州市荔湾区融穗华府南门','2栋1002']]
 let preferred=book[1],editing=null,last=addr,removing
@@ -332,9 +333,9 @@ book.unshift(saved)
 if($('.bookbody input[type=checkbox]').checked)preferred=saved
 listAddresses();toast('地址已保存，点击“使用”替换订单地址')
 }
-if(a==='date'&&!dateChanged&&guard()){draft=start;month=start.slice(0,7);calendar()}
+if(a==='date'&&supportsDate&&!dateChanged&&guard()){draft=start;month=start.slice(0,7);calendar()}
 if(/^\d{4}-/.test(a)&&mode==='date'&&a>=earliest){draft=a;preview()}
-if(a==='saveDate'&&mode==='date'&&!dateChanged&&draft!==start&&draft>=earliest&&guard()){start=draft;dateChanged=true;close();render();toast('起租日已修改')}
+if(a==='saveDate'&&supportsDate&&mode==='date'&&!dateChanged&&draft!==start&&draft>=earliest&&guard()){start=draft;dateChanged=true;close();render();toast('起租日已修改')}
 if(a==='contact')sheet('contact','联系商家','<p>请向商家提供订单信息和需要修改的内容。商家可按原有规则处理。</p><p class="muted">演示环境未连接商家客服。</p>'+btn('close','我知道了','primary'))
 if(a==='bill')sheet('bill','订单账单',$('.fees').innerHTML)
 if(a==='remind'){reminded=true;b.textContent='已提醒';toast('已模拟提醒商家发货')}
