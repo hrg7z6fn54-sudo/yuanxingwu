@@ -97,6 +97,7 @@ body:has(#prd[open]){overflow:hidden}
 @media(max-width:740px){header{height:auto;min-height:49px;flex-wrap:wrap;padding:6px 10px;gap:8px}#gallery,#readDoc{font-size:12px;margin-right:0}header h1{font-size:13px;margin:0}}
 @media(max-width:375px){header h1{width:100%;text-align:center;justify-content:center}header{justify-content:space-evenly}#gallery{margin-left:0}article{height:calc(100dvh - 150px)}}
 @media(min-width:961px){main{max-width:850px;grid-template-columns:repeat(2,minmax(0,1fr))}}
+.edit.locked{color:#909599;font-weight:400}
 </style>
 <header><h1></h1><a id="gallery" target="_blank" rel="noopener" href="order-gallery.html">截图总览</a><button id="readDoc">需求文档</button><button id="reset">重置演示</button></header><div class="tabs"></div><main></main>
 <dialog id="prd" aria-label="订单修改需求文档">
@@ -110,7 +111,7 @@ body:has(#prd[open]){overflow:hidden}
 <p class="intro">商家接单前，美团小程序和支付宝闪租用户均可在订单详情页修改收货地址和起租日。</p>
 <h2>适用范围与修改权限</h2>
 <b>以商家实际接单状态为准</b><p>进入订单详情、打开修改页面和提交修改时，均需核对订单状态。即使页面显示“待发货”，只要订单有效且商家尚未接单，仍可按剩余次数修改。已取消订单不展示修改入口。</p>
-<b>接单后</b><p>隐藏用户自助修改入口，保留已生效的信息和“已修改”标签。用户可联系商家，商家继续按原业务规则处理。</p>
+<b>接单后</b><p>待发货提示语始终为“平台正在准备商品，尽快为您发货。”商家未接单时，符合条件的修改入口仍为绿色，可正常修改。商家接单后，“修改”和“修改起租日”显示为灰色，点击后弹窗提示该信息已无法自行修改，并提供“联系商家”按钮。已用完改期次数的订单继续显示“已修改”标签。商家按原业务规则处理。</p>
 <h2>订单详情页入口</h2>
 <b>收货地址</b><p>在收货人手机号右侧展示“修改”。点击后进入地址管理页。修改成功后，地址卡展示“已修改”，商家接单前仍可再次更换地址。</p>
 <b>租期信息</b><p>仅美团小程序和支付宝闪租在订单详情页的租期信息右侧展示“修改起租日”，用户可直接打开日历。美团保留预计起租日和归还日，支付宝保留签收、起租、到期、归还时间轴。</p>
@@ -139,7 +140,7 @@ body:has(#prd[open]){overflow:hidden}
 <b>修改地址</b><p>未接单时，分别使用已保存地址和新增地址，核对详情页的地址及标签。仅编辑地址簿后返回，订单地址应保持原值。</p>
 <b>修改起租日</b><p>美团和支付宝闪租从详情页选择跨月日期，确认后租期和金额保持不变，不能再次改期，地址仍可修改。选择“租期问题”时，无论是否改过起租日，均不展示改期操作。</p>
 <b>核对关联账单</b><p>分别验证单期、多期订单提前和推迟起租的情况。按订单编号逐期核对小程序和后台，检查首期、后续各期及新生成账单的起止日期及应还款日期，覆盖跨月、月末和跨年。确认各期金额和支付记录未变。模拟其中一期更新失败，确认订单与全部账单仍显示原租期，各期应还款日期保持原值，用户可重新提交。</p>
-<b>接单状态变化</b><p>打开地址列表或日历后模拟商家接单，再点击“使用”或“确认”。订单应保留原值，本次操作不产生新的修改标签。</p>
+<b>接单状态变化</b><p>商家接单后核对待发货提示语，分别点击灰色地址和起租日入口，确认只弹出联系商家的提示，不进入编辑页。打开地址列表或日历后模拟商家接单，再点击“使用”或“确认”。订单应保留原值，本次操作不产生新的修改标签。</p>
 </div></div></div></dialog>
 <script>
 const paths={doc:'M5 3h14v10M5 3v18h8M9 8h6M9 12h3 M22 18a5 5 0 1 1-10 0 5 5 0 1 1 10 0M17 15v3l2 1',box:'M2 8l3-5h14l3 5v13H2zM2 8h20M15 8v6l2-1 2 1V8M6 17h3',pin:'M12 22S4 14 4 9a8 8 0 1 1 16 0c0 5-8 13-8 13M15 9a3 3 0 1 1-6 0 3 3 0 1 1 6 0',cal:'M3 5h18v16H3zM3 10h18M8 3v4M16 3v4M9 15l2 2 4-4',left:'M15 4l-8 8 8 8',right:'M9 4l8 8-8 8',reset:'M3 11a9 9 0 1 1 2 7M3 4v7h7',truck:'M2 17V5h13v12H8M15 9h4l3 5v3h-2M8 18a2 2 0 1 1-4 0 2 2 0 1 1 4 0M20 18a2 2 0 1 1-4 0 2 2 0 1 1 4 0'}
@@ -170,14 +171,14 @@ const badge='<span class="changed">已修改</span>'
 const earliest=shift(today,flash?2:3)
 const editable=()=>!accepted&&!canceled
 const line=(k,v)=>`<div class="line">${k}<span>${v}</span></div>`
-const edit=(k,t)=>editable()?btn(k,t+icon('right'),'edit'):''
+const edit=(k,t)=>canceled?'':btn(accepted?'locked'+k:k,t+icon('right'),accepted?'edit locked':'edit')
 function render(){
 $('.switch').innerHTML=['未接单','已接单'].map((v,j)=>btn('state'+j,v,+accepted===j?'on':'',canceled?'disabled':'')).join('')
 const end=shift(start,days-1),receive=shift(start,-1),back=shift(end,1)
 const dates=mt?`<div class="dates">${[start,end].map((d,j)=>`${j?'<em>'+days+'天</em>':''}<div>${icon('cal')}<span><b>预计${j?'归还':'起租'}日</b><br>${d}</span></div>`).join('')}</div>`:`<div class="timeline">${['签收','起租',days+'天','到期','归还'].map((v,j)=>'<div>'+(j===2?'<em>'+v+'</em>':'<b>'+v+'</b><span>'+[short(receive),start,'',end,short(back)][j]+'</span>')+'</div>').join('')}</div>`
 scroll.innerHTML=`<div class="top">${btn('back',icon('left'),'back','aria-label="返回"')}${mt?'':'<div><span class="star">'+(flash?'☆':'★')+'</span><span class="capsule">••• │ ◉</span></div>'}</div>
 <h2>${icon(flash||accepted?'box':'doc')}${canceled?'已取消':flash||accepted?'待发货':'待审核'}</h2>
-<div class="desc">${canceled?'订单已取消。':accepted?'商家已接单，如需修改收货地址或起租日，请联系商家。':flash?'平台正在准备商品，尽快为您发货。':'订单预计会在48小时内审核发货，请您保持电话畅通。'}</div>
+<div class="desc">${canceled?'订单已取消。':accepted||flash?'平台正在准备商品，尽快为您发货。':'订单预计会在48小时内审核发货，请您保持电话畅通。'}</div>
 ${flash&&!canceled?'<div class="card progress">'+['提交成功','完成认证','订单审核','商家发货'].map(s=>'<div><b>✓</b>'+s+'</div>').join('')+'</div>':''}
 <div class="card address">${icon('pin')}<div class="grow"><div class="row"><b style="overflow-wrap:anywhere">${escapeText(addr[0])}　${addr[1].slice(0,3)}****${addr[1].slice(-4)}</b>${addressChanged?badge:''}${edit('address','修改')}</div><p>${escapeText(addr[2]+addr[3])}</p></div></div>
 ${flash&&!canceled?`<div class="card shipping"><b>${icon('truck')}　预计${short(receive)} 14点前发货</b><div class="muted">此为预估时效，如超时未发货，可提醒商家发货。</div></div>`:''}
@@ -288,10 +289,14 @@ section.onclick=e=>{
 if(e.target.matches('.mask'))return close()
 const b=e.target.closest('button');if(!b||b.disabled)return
 const a=b.dataset.act
+if(a==='lockedaddress'||a==='lockeddate'){
+const field=a==='lockedaddress'?'收货地址':'起租日'
+return sheet('locked','商家已接单','<p>您已无法自行修改'+field+'，如需调整，请联系商家。</p>'+btn('contact','联系商家','primary'))
+}
 if(a.startsWith('state')){
 accepted=a==='state1';render()
 if(mode==='cancel')cancellation()
-if(mode==='blocked'&&!accepted)close()
+if((mode==='blocked'||mode==='locked')&&!accepted)close()
 return
 }
 if(a==='close')return close()
@@ -337,7 +342,7 @@ listAddresses();toast('地址已保存，点击“使用”替换订单地址')
 if(a==='date'&&!dateChanged&&guard()){draft=start;month=start.slice(0,7);calendar()}
 if(/^\d{4}-/.test(a)&&mode==='date'&&a>=earliest){draft=a;preview()}
 if(a==='saveDate'&&mode==='date'&&!dateChanged&&draft!==start&&draft>=earliest&&guard()){start=draft;dateChanged=true;close();render();toast('起租日已修改')}
-if(a==='contact')sheet('contact','联系商家','<p>请向商家提供订单信息和需要修改的内容。商家可按原有规则处理。</p><p class="muted">演示环境未连接商家客服。</p>'+btn('close','我知道了','primary'))
+if(a==='contact')sheet('contact','联系商家','<p>请向商家提供订单信息和需要修改的内容。商家可按原有规则处理。</p>'+btn('close','我知道了','primary'))
 if(a==='bill')sheet('bill','订单账单',$('.fees').innerHTML)
 if(a==='remind'){reminded=true;b.textContent='已提醒';toast('已模拟提醒商家发货')}
 if(a==='more')sheet('more','更多操作',btn('cancel','取消订单','choice'))
