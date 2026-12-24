@@ -98,6 +98,13 @@ body:has(#prd[open]){overflow:hidden}
 @media(max-width:375px){header h1{width:100%;text-align:center;justify-content:center}header{justify-content:space-evenly}#gallery{margin-left:0}article{height:calc(100dvh - 150px)}}
 @media(min-width:961px){main{max-width:850px;grid-template-columns:repeat(2,minmax(0,1fr))}}
 .edit.locked{color:#909599;font-weight:400}
+.flash .scroll.reviewing{background:linear-gradient(#f9dbab,#f2f3f5 700px)}
+.reviewing .desc{display:flex;align-items:flex-start;gap:12px;color:#666;font-size:3.7cqw;margin-top:11px}
+.reviewing .desc span{white-space:nowrap;color:#333}
+.reviewing .desc svg{width:10px;color:#888}
+.reviewing .progress div:nth-child(3){color:#999}
+.reviewing .progress div:nth-child(3) b,.reviewing .progress div:nth-child(3):before{background:#eee}
+.reviewing .shipping .muted{font-size:2.98cqw}
 </style>
 <header><h1></h1><a id="gallery" target="_blank" rel="noopener" href="order-gallery.html">截图总览</a><button id="readDoc">需求文档</button><button id="reset">重置演示</button></header><div class="tabs"></div><main></main>
 <dialog id="prd" aria-label="订单修改需求文档">
@@ -110,7 +117,7 @@ body:has(#prd[open]){overflow:hidden}
 <div class="scope">美团小程序　｜　支付宝闪租</div>
 <p class="intro">商家接单前，美团小程序和支付宝闪租用户均可在订单详情页修改收货地址和起租日。</p>
 <h2>适用范围与修改权限</h2>
-<b>以商家实际接单状态为准</b><p>进入订单详情、打开修改页面和提交修改时，均需核对订单状态。即使页面显示“待发货”，只要订单有效且商家尚未接单，仍可按剩余次数修改。</p>
+<b>以商家实际接单状态为准</b><p>进入订单详情、打开修改页面和提交修改时，均需核对订单状态。支付宝闪租待审核时展示“🚀加速审核中”和“订单预计会在48小时内审核发货，请您保持电话畅通。”</p>
 <b>接单后</b><p>待发货提示语始终为“平台正在准备商品，尽快为您发货。”商家未接单时，符合条件的修改入口仍为绿色，可正常修改。商家接单后，“修改”和“修改起租日”显示为灰色，点击后弹窗提示该信息已无法自行修改，并提供“联系商家”按钮。商家按原业务规则处理。</p>
 <h2>订单详情页入口</h2>
 <b>收货地址</b><p>在收货人手机号右侧展示“修改”。点击后进入地址管理页。修改成功后，地址卡直接展示新收货信息，商家接单前仍可再次更换地址。</p>
@@ -168,21 +175,23 @@ const editable=()=>!accepted
 const line=(k,v)=>`<div class="line">${k}<span>${v}</span></div>`
 const edit=(k,t)=>{const locked=accepted||(k==='date'&&dateChanged);return btn(locked?'locked'+k:k,t+icon('right'),locked?'edit locked':'edit')}
 function render(){
+const reviewing=flash&&!accepted
+scroll.classList.toggle('reviewing',reviewing)
 $('.switch').innerHTML=['未接单','已接单'].map((v,j)=>btn('state'+j,v,+accepted===j?'on':'')).join('')
 const end=shift(start,days-1),receive=shift(start,-1),back=shift(end,1)
 const dates=mt?`<div class="dates">${[start,end].map((d,j)=>`${j?'<em>'+days+'天</em>':''}<div>${icon('cal')}<span><b>预计${j?'归还':'起租'}日</b><br>${d}</span></div>`).join('')}</div>`:`<div class="timeline">${['签收','起租',days+'天','到期','归还'].map((v,j)=>'<div>'+(j===2?'<em>'+v+'</em>':'<b>'+v+'</b><span>'+[short(receive),start,'',end,short(back)][j]+'</span>')+'</div>').join('')}</div>`
 scroll.innerHTML=`<div class="top">${btn('back',icon('left'),'back','aria-label="返回"')}${mt?'':'<div><span class="star">'+(flash?'☆':'★')+'</span><span class="capsule">••• │ ◉</span></div>'}</div>
-<h2>${icon(flash||accepted?'box':'doc')}${flash||accepted?'待发货':'待审核'}</h2>
-<div class="desc">${accepted||flash?'平台正在准备商品，尽快为您发货。':'订单预计会在48小时内审核发货，请您保持电话畅通。'}</div>
+<h2>${icon(accepted?'box':'doc')}${accepted?'待发货':'待审核'}${reviewing?'<small>🚀加速审核中</small>':''}</h2>
+<div class="desc">${accepted?'平台正在准备商品，尽快为您发货。':'订单预计会在48小时内审核发货，请您保持电话畅通。'}${reviewing?'<span>详情 '+icon('right')+'</span>':''}</div>
 ${flash?'<div class="card progress">'+['提交成功','完成认证','订单审核','商家发货'].map(s=>'<div><b>✓</b>'+s+'</div>').join('')+'</div>':''}
 <div class="card address">${icon('pin')}<div class="grow"><div class="row"><b style="overflow-wrap:anywhere">${escapeText(addr[0])}　${addr[1].slice(0,3)}****${addr[1].slice(-4)}</b>${edit('address','修改')}</div><p>${escapeText(addr[2]+addr[3])}</p></div></div>
-${flash?`<div class="card shipping"><b>${icon('truck')}　预计${short(receive)} 14点前发货</b><div class="muted">此为预估时效，如超时未发货，可提醒商家发货。</div></div>`:''}
+${flash?`<div class="card shipping"><b>${icon('truck')}　预计${short(receive)} ${reviewing?20:14}点前发货</b><div class="muted">此为预估时效，将尽快安排发货，如超时未发货可提醒商家发货。</div></div>`:''}
 <div class="card"><div class="product"><img src="data:image/png;base64,${photos[i]}" alt=""><div class="grow"><b>${['富士 instax mini 11 拍立得一次性成像相机','0709执法仪'][i]}</b><div class="muted">${['租完归还 / 可续租 | 挂绳 ×1 | 单机 | 1件','固定租期 | 浅灰色 | 4g | 1件'][i]}</div><strong>¥${price}.00/天</strong></div></div>
 <div class="row rental"><b>租期信息</b>${edit('date','修改起租日')}</div>${dates}
 ${flash?'<div class="notice">签收、归还日不计入租期。请于到期次日中午12点前归还，逾期将按天自动续租并生成账单。</div>':''}</div>
 
 <div class="card fees">${line('商品租金',money)+line('运费','¥0.00')+(mt?'':line('店铺优惠券','−¥0.00')+line('平台优惠券','−¥0.00'))+line('配送方式',(mt?'顺丰速运':'安世通快递')+' | 寄出包邮 | 归还自付')}<div class="total row"><b>合计</b><strong>${money}</strong></div></div><div class="card">备注</div>`
-$('footer').innerHTML=(flash?btn('more','更多','more','disabled'):'')+btn('contact','联系商家')+(flash?btn('remind',reminded?'已提醒':'提醒发货')+btn('bill','查看账单','','disabled'):'')
+$('footer').innerHTML=(flash&&accepted?btn('more','更多','more','disabled'):'')+btn('contact','联系商家')+(reviewing?btn('cancel','取消订单','','disabled'):flash?btn('remind',reminded?'已提醒':'提醒发货')+btn('bill','查看账单','','disabled'):'')
 }
 function close(){$('.mask')?.remove();mode='';scroll.inert=$('footer').inert=false}
 function toast(t){$('.toast')?.remove();const el=document.createElement('div');el.className='toast';el.role='status';el.textContent=t;phone.append(el);setTimeout(()=>el.remove(),2200)}
