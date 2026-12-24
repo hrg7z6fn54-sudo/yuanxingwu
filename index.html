@@ -93,8 +93,11 @@ body:has(#prd[open]){overflow:hidden}
 .docwrap,.docwrap.folded{display:block;padding:14px}.docmenu{position:static;margin-bottom:12px;padding:12px}.folded .docmenu b{display:block}.paper{padding:18px}.paper h2:first-of-type{font-size:21px}.docbar{gap:8px;padding:0 10px 0 16px}.docbar b{font-size:12px}.docbar a{font-size:12px}
 }
 @media(max-width:740px){#prd:not(.standalone){width:96vw}.grip{display:none}.docview{scrollbar-gutter:auto}}
+#gallery{margin-left:auto;text-decoration:none;color:#09884d;font-weight:600;font-size:13px;margin-right:18px}#readDoc{margin-left:0}
+@media(max-width:740px){header{height:auto;min-height:49px;flex-wrap:wrap;padding:6px 10px;gap:8px}#gallery,#readDoc{font-size:12px;margin-right:0}header h1{font-size:13px;margin:0}}
+@media(max-width:375px){header h1{width:100%;text-align:center;justify-content:center}header{justify-content:space-evenly}#gallery{margin-left:0}article{height:calc(100dvh - 150px)}}
 </style>
-<header><h1></h1><button id="readDoc">需求文档</button><button id="reset">重置演示</button></header><div class="tabs"></div><main></main>
+<header><h1></h1><a id="gallery" target="_blank" rel="noopener" href="order-gallery.html">截图总览</a><button id="readDoc">需求文档</button><button id="reset">重置演示</button></header><div class="tabs"></div><main></main>
 <dialog id="prd" aria-label="订单修改需求文档">
 <div class="grip" title="左右拖动调整文档宽度"></div><div class="docbar"><b>订单地址与起租日修改需求文档</b><a href="#requirements" target="_blank" rel="noopener">新窗口打开</a><button aria-label="关闭需求文档">×</button></div>
 <div class="docview"><div class="docwrap">

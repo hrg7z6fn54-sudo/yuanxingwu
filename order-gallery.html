@@ -1,0 +1,39 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>订单详情交互截图总览</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f6f3;font:14px/1.65 system-ui,"PingFang SC",sans-serif;color:#22392b}header,main{padding:22px 2.2vw 0}h1{font-size:24px;margin:0}p{color:#607368;margin:9px 0}a{color:#107b49;text-decoration:none}header a{float:right;margin-top:6px}nav{position:sticky;top:0;z-index:1;background:#f2f6f3f7;padding:9px 2.2vw;display:flex;flex-wrap:wrap;gap:6px;align-items:center;border-bottom:1px solid #dae6dc}button,select{font:inherit;color:inherit;cursor:pointer;border:1px solid #dfe7df;background:white;border-radius:8px;padding:6px 12px}button.active{background:#12854e;color:white}select{margin-left:auto}main{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px;padding-bottom:40px}.card{display:flex;flex-direction:column;text-align:left;border:1px solid transparent;padding:16px;border-radius:12px}.card:hover{border-color:#57ab7c}.card b{font-size:16px}.card small{margin-top:9px;color:#14864a}.card p{min-height:46px}.card img{margin-top:auto;width:100%;height:auto;border-radius:10px;cursor:zoom-in}dialog{width:100%;height:100dvh;max-width:none;max-height:none;border:0;background:#102019f5;color:white;padding:0}dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}dialog::backdrop{background:#102019}body:has(dialog[open]){overflow:hidden}aside,footer{display:flex;align-items:center;justify-content:center;gap:16px;padding:12px}dialog button,dialog a{background:#ffffff17;color:white;border:0;padding:6px 13px;border-radius:8px}dialog button:hover{background:#ffffff35}aside strong{margin-right:auto}figure{margin:0;display:flex;justify-content:center;align-items:center;touch-action:pan-y pinch-zoom}figure img{max-height:100%;max-width:100%;object-fit:contain}footer{text-align:center}footer button{white-space:nowrap}footer span{min-width:160px}#count{font-variant-numeric:tabular-nums}
+@media(max-width:650px){header,main{padding:14px}h1{font-size:18px}nav{padding:8px;gap:4px}nav button,select{font-size:12px;padding:6px}main{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.card{padding:8px}.card b{font-size:13px}.card p{font-size:12px;min-height:60px}.card small{font-size:11px}aside,footer{gap:6px;font-size:12px;padding:8px}aside a,dialog button{white-space:nowrap;padding:8px}footer span{min-width:0}}
+</style>
+<header><a href="订单详情修改地址与起租日交互原型.html">返回原型</a><h1>订单详情交互截图总览</h1><p>原型实操截图 · 演示数据 · 点击查看高清图，支持左右切换</p></header>
+<nav><select aria-label="筛选流程"><option value="">全部流程</option></select><span id="count"></span></nav><main></main>
+<dialog aria-label="高清截图"><aside><strong></strong><a target="_blank" rel="noopener">查看原图</a><button id="exit" aria-label="关闭">✕</button></aside><figure><img draggable="false"></figure><footer><button id="prev">‹ 上一张</button><span></span><button id="next">下一张 ›</button></footer></dialog>
+<script>
+const data=[[0,"订单详情","商家未接单","收货地址和租期信息均可直接修改。"],[0,"地址管理","选择收货地址","核对本单当前地址，点击“使用”更换地址。"],[0,"地址管理","添加收货地址","填写收货人、手机号、定位地址和门牌号。"],[0,"地址管理","地址已修改","详情展示新地址及“已修改”标签。"],[0,"修改起租日","选择起租日","每单可修改一次，灰色日期不可选。"],[0,"修改起租日","预览新租期","签收日、起租日和到期日联动，租期不变。"],[0,"修改起租日","起租日已修改","确认后展示“已修改”，不再提供改期入口。"],[0,"接单限制","商家已接单","隐藏两处自助修改入口，可联系商家。"],[0,"接单限制","提交时商家已接单","提示本次修改未保存，保留原订单信息。"],[1,"订单详情","商家未接单","收货地址和租期信息均可直接修改。"],[1,"地址管理","选择收货地址","核对本单当前地址，点击“使用”更换地址。"],[1,"地址管理","编辑已保存地址","编辑地址簿后，需点击“使用”才能替换本单地址。"],[1,"地址管理","确认删除地址","删除地址簿记录不会改变本单地址。"],[1,"地址管理","设置默认地址","默认地址用于后续下单。"],[1,"地址管理","获取支付宝地址","核对导入的模拟地址，确认后保存。"],[1,"地址管理","添加收货地址","填写收货人、手机号、定位地址和门牌号。"],[1,"地址管理","必填项校验","缺少姓名时提示补充收货人信息。"],[1,"地址管理","选择定位地址","支持定位当前位置或手动输入地址。"],[1,"地址管理","新地址已保存","新增地址置顶，当前订单地址尚未变更。"],[1,"地址管理","地址已修改","详情展示新地址及“已修改”标签。"],[1,"修改起租日","选择起租日","每单可修改一次，灰色日期不可选。"],[1,"修改起租日","预览新租期","签收日、起租日和到期日联动，租期不变。"],[1,"修改起租日","起租日已修改","确认后展示“已修改”，不再提供改期入口。"],[1,"接单限制","商家已接单","隐藏两处自助修改入口，可联系商家。"],[1,"接单限制","联系商家","接单后由商家按原规则处理。"],[1,"接单限制","提交时商家已接单","提示本次修改未保存，保留原订单信息。"],[1,"取消订单","选择取消原因","选择原因后可继续取消订单。"],[1,"取消订单","租期问题","仍有改期机会时，可直接修改起租日。"],[1,"取消订单","地址填写错误","可直接跳转到地址管理页更换地址。"],[1,"取消订单","确认取消订单","可保留订单，也可确认取消。"],[1,"取消订单","订单已取消","已取消订单不显示修改入口。"],[2,"订单详情","商家未接单","收货地址和租期信息均可直接修改。"],[2,"地址管理","选择收货地址","核对本单当前地址，点击“使用”更换地址。"],[2,"地址管理","地址已修改","详情展示新地址及“已修改”标签。"],[2,"修改起租日","选择起租日","每单可修改一次，灰色日期不可选。"],[2,"修改起租日","预览新租期","签收日、起租日和到期日联动，租期不变。"],[2,"修改起租日","起租日已修改","确认后展示“已修改”，不再提供改期入口。"],[2,"订单详情","查看账单","查看商品租金、运费和优惠明细。"],[2,"接单限制","商家已接单","隐藏两处自助修改入口，可联系商家。"],[2,"接单限制","提交时商家已接单","提示本次修改未保存，保留原订单信息。"],[2,"取消订单","更多操作","从更多操作进入取消订单流程。"],[2,"取消订单","选择取消原因","选择原因后可继续取消订单。"],[2,"取消订单","租期问题","仍有改期机会时，可直接修改起租日。"],[2,"取消订单","地址填写错误","可直接跳转到地址管理页更换地址。"],[2,"取消订单","确认取消订单","可保留订单，也可确认取消。"],[2,"取消订单","订单已取消","已取消订单不显示修改入口。"]],platforms=['美团小程序','支付宝快租','支付宝闪租'],$=q=>document.querySelector(q),modal=$('dialog'),filter=$('select')
+let platform=-1,list,pos,x,y
+const src=n=>'order-screens/'+(n+1)+'.jpg'
+for(const name of new Set(data.map(r=>r[1])))filter.add(new Option(name,name))
+;['全部',...platforms].forEach((label,j)=>{const b=document.createElement('button');b.textContent=label;b.onclick=()=>{platform=j-1;render()};filter.before(b)})
+function render(){
+document.querySelectorAll('nav button').forEach((b,j)=>b.classList.toggle('active',platform===j-1))
+list=data.map((r,n)=>n).filter(n=>(platform<0||platform===data[n][0])&&(!filter.value||filter.value===data[n][1]))
+$('#count').textContent=list.length+' 张'
+$('main').replaceChildren()
+list.forEach((n,j)=>{const [i,cat,title,desc]=data[n],b=document.createElement('button');b.className='card';b.innerHTML='<b>'+String(n+1).padStart(2,'0')+'　'+title+'</b><small>'+platforms[i]+' · '+cat+'</small><p>'+desc+'</p><img loading="lazy" width="780" height="1660" src="'+src(n)+'" alt="'+title+'">';b.onclick=()=>{show(j);modal.showModal()};$('main').append(b)})
+if(!list.length)$('main').textContent='该平台暂无此流程截图，请切换平台或选择全部流程。'
+}
+function show(j){
+pos=(j+list.length)%list.length
+const n=list[pos],[i,cat,title,desc]=data[n]
+$('aside strong').textContent=platforms[i]+' · '+title
+$('aside a').href=$('figure img').src=src(n)
+$('figure img').alt=title
+$('footer span').textContent=(pos+1)+' / '+list.length+'　'+desc
+}
+filter.onchange=render;render()
+$('#exit').onclick=()=>modal.close()
+$('#prev').onclick=()=>show(pos-1)
+$('#next').onclick=()=>show(pos+1)
+modal.onkeydown=e=>{if(['ArrowRight','ArrowLeft'].includes(e.key)){e.preventDefault();show(pos+(e.key==='ArrowRight'?1:-1))}}
+$('figure').onclick=e=>{if(e.target===$('figure'))modal.close()}
+modal.ontouchstart=e=>{x=e.touches.length===1?e.touches[0].clientX:null;y=e.touches[0].clientY}
+modal.ontouchend=e=>{const t=e.changedTouches[0],dx=t.clientX-x;if(x!==null&&Math.abs(dx)>45&&Math.abs(dx)>Math.abs(t.clientY-y))show(pos+(dx<0?1:-1));x=null}
+</script></html>
