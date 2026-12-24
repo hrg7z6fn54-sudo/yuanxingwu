@@ -7,7 +7,7 @@ article{height:clamp(600px,calc(100dvh - 164px),850px);position:relative;border-
 footer{padding:12px;gap:8px;border-top:1px solid #eee;justify-content:flex-end}footer button,.outline{border-radius:30px;border:1px solid #ddd;padding:7px 3.4cqw;font-size:3.6cqw}footer button:last-child,.outline{border-color:#71c77a;color:#299847}footer .more{margin-right:auto;padding:0;border:0;color:#777}
 .mask{position:absolute;inset:0;background:#10181d70;display:flex;align-items:flex-end;z-index:2}.sheet{width:100%;max-height:97%;overflow:auto;background:white;border-radius:22px 22px 0 0;padding:18px 18px 22px}.sheet h3{margin:0 0 16px;text-align:center;font-size:17px;position:relative}.close{position:absolute;right:0;top:-4px;font-size:22px;color:#757575;width:32px}.primary{width:100%;padding:12px;border-radius:28px;background:#39b65f;color:white;font-weight:600;font-size:15px;margin-top:16px}.primary:disabled{background:#c3dcca}.month{margin:15px 0 8px}.month button{width:35px;height:32px}.grid{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;row-gap:3px}.grid span{font-size:12px;color:#888;padding:5px}.grid button{height:42px;border-radius:9px;flex-direction:column;gap:0}.grid button:disabled{color:#ccc}.grid .current{color:#26934c;background:#eef9ef}.grid .picked{background:#39b65f;color:white}.grid small{font-size:10px}.summary{background:#f1f9f2;padding:11px;border-radius:10px;margin-top:12px;font-size:13px}.field{display:flex;align-items:center;border-bottom:1px solid #eee;padding:12px 0}.field span{width:80px;color:#62676a}input,textarea{min-width:0;flex:1;border:none;background:#fafafa;padding:8px;resize:none;font-size:15px}.choice{display:flex;width:100%;justify-content:space-between;border-bottom:1px solid #eee;padding:14px 0}.choice.active{color:#20974b}.toast{position:absolute;top:42%;left:50%;transform:translateX(-50%);background:#222e;color:white;padding:12px 18px;border-radius:10px;width:max-content;max-width:85%;z-index:5;pointer-events:none}.tabs{display:none}p{overflow-wrap:anywhere}
 @media(max-width:1120px){main{gap:12px;width:97%}.switch button{padding:5px 6px}nav strong{font-size:14px}.card{padding:11px}.row b{font-size:13px}.edit{font-size:12px}}
-@media(max-width:960px){header{height:49px}h1{font-size:16px}main{display:block;max-width:430px;width:100%}section:not(.selected),nav strong{display:none}.tabs{display:flex;justify-content:space-evenly;background:white}.tabs button{padding:10px 0;border-bottom:2px solid transparent}.tabs .on{color:#188650;border-color:currentColor}nav{height:46px;padding:0 12px}nav:before{content:"模拟商家接单状态";font-size:12px;color:#67717b}article{height:calc(100dvh - 138px);border-radius:15px 15px 0 0}.switch button{padding:4px 12px}}
+@media(max-width:960px){header{height:49px}h1{font-size:16px}main{display:block;max-width:430px;width:100%}section:not(.selected),nav strong{display:none}.tabs{display:flex;justify-content:space-evenly;background:white}.tabs button{padding:10px 0;border-bottom:2px solid transparent}.tabs .on{color:#188650;border-color:currentColor}nav{height:46px;padding:0 12px}nav:before{content:"模拟订单状态";font-size:12px;color:#67717b}article{height:calc(100dvh - 138px);border-radius:15px 15px 0 0}.switch button{padding:4px 12px}}
  
 .sheet.full{height:100%;max-height:100%;border-radius:0;padding:0;display:flex;flex-direction:column;background:#f7f8fa;overflow:hidden}
 .full h3{margin:0;background:white;display:flex;align-items:center;padding:12px;gap:4px;font-size:16px}
@@ -105,6 +105,7 @@ body:has(#prd[open]){overflow:hidden}
 .reviewing .progress div:nth-child(3){color:#999}
 .reviewing .progress div:nth-child(3) b,.reviewing .progress div:nth-child(3):before{background:#eee}
 .reviewing .shipping .muted{font-size:2.98cqw}
+.sent .progress div:last-child{color:#333}.sent .progress div:last-child b{background:#76c775}.sent .progress div:last-child:before{background:#bce5ba}.switch button{padding:5px 7px}@media(max-width:375px){nav:before{font-size:11px}}
 </style>
 <header><h1></h1><a id="gallery" target="_blank" rel="noopener" href="order-gallery.html">截图总览</a><button id="readDoc">需求文档</button><button id="reset">重置演示</button></header><div class="tabs"></div><main></main>
 <dialog id="prd" aria-label="订单修改需求文档">
@@ -115,20 +116,20 @@ body:has(#prd[open]){overflow:hidden}
 <strong>产品需求文档</strong>
 <h2>订单收货地址与起租日修改</h2>
 <div class="scope">美团小程序　｜　支付宝闪租</div>
-<p class="intro">商家接单前，美团小程序和支付宝闪租用户均可在订单详情页修改收货地址和起租日。</p>
+<p class="intro">美团小程序和支付宝闪租均支持在订单详情页修改收货地址和起租日。起租日以运营审核完成时间为界，收货地址以实际发货时间为界。</p>
 <h2>适用范围与修改权限</h2>
-<b>以商家实际接单状态为准</b><p>进入订单详情、打开修改页面和提交修改时，均需核对订单状态。支付宝闪租待审核时展示“🚀加速审核中”和“订单预计会在48小时内审核发货，请您保持电话畅通。”</p>
-<b>接单后</b><p>待发货提示语始终为“平台正在准备商品，尽快为您发货。”商家未接单时，符合条件的修改入口仍为绿色，可正常修改。商家接单后，“修改”和“修改起租日”显示为灰色，点击后弹窗提示该信息已无法自行修改，并提供“联系商家”按钮。商家按原业务规则处理。</p>
+<b>运营审核完成前</b><p>起租日可多次修改，次数不限。订单尚未发货时，收货地址也可修改。</p>
+<b>审核完成、尚未发货</b><p>“修改起租日”置灰，点击提示“运营审核已完成，无法自行修改起租日。如需调整，请联系商家。”收货地址旁的“修改”仍可正常使用。</p><b>已发货</b><p>地址修改入口置灰，点击提示“订单已发货，无法自行修改收货地址。如需调整，请联系商家。”两个受限弹窗均提供“联系商家”按钮。商家按原业务规则处理。</p>
 <h2>订单详情页入口</h2>
-<b>收货地址</b><p>在收货人手机号右侧展示“修改”。点击后进入地址管理页。修改成功后，地址卡直接展示新收货信息，商家接单前仍可再次更换地址。</p>
-<b>租期信息</b><p>仅美团小程序和支付宝闪租在订单详情页的租期信息右侧展示“修改起租日”，商家未接单且仍有改期机会时，点击可打开日历。美团保留预计起租日和归还日，支付宝保留签收、起租、到期、归还时间轴。</p>
+<b>收货地址</b><p>在收货人手机号右侧展示“修改”。点击后进入地址管理页。修改成功后，地址卡直接展示新收货信息，发货前仍可再次更换地址。</p>
+<b>租期信息</b><p>仅美团小程序和支付宝闪租在订单详情页的租期信息右侧展示“修改起租日”，运营审核完成前，点击可打开日历。美团保留预计起租日和归还日，支付宝保留签收、起租、到期、归还时间轴。</p>
 <h2>选择收货地址</h2>
 <b>核对当前订单</b><p>顶部展示本单当前收货人、脱敏手机号和完整地址，并提示“变更收货地址可能影响发货进度。”</p>
-<b>替换本单地址</b><p>复用线上地址管理页，地址簿功能不在本次改造范围内。用户选择其他地址并点击“使用”后，系统校验接单状态，校验通过后更新本单收货信息并返回订单详情。</p>
+<b>替换本单地址</b><p>复用线上地址管理页，地址簿功能不在本次改造范围内。用户选择其他地址并点击“使用”后，系统校验发货状态，校验通过后更新本单收货信息并返回订单详情。</p>
 <h2>选择起租日</h2>
-<b>修改次数</b><p>美团小程序和支付宝闪租每笔订单允许用户成功修改起租日 1 次。日历顶部提示“本单起租日仅可修改 1 次，确认后无法再次修改。”关闭日历、选择原日期或提交失败均不消耗次数。</p>
-<b>日期与费用</b><p>按商品和配送规则展示最早可选日期，更早日期置灰。选择新日期后联动预览物流、签收、起租和到期日期。租期天数、日租金和订单金额不变。按天计租时，到期日为新起租日加上原租期天数减 1 天。</p>
-<b>确认生效</b><p>点击“确认”后，系统同步更新订单与全部关联租赁账单的租期及各期应还款日期。成功后直接展示新日期，保留灰色“修改起租日”按钮。未接单时再次点击，弹窗提示“本单已用完 1 次改期机会，如需调整，请联系商家。”并提供“联系商家”按钮。地址与租期均不展示修改标签。</p>
+<b>日历提示</b><p>运营审核完成前可多次修改起租日，审核完成后将无法自行修改。</p>
+<b>日期与费用</b><p>可选日期及全部限制条件沿用线上现有起租日选择规则，不可选日期置灰。选择新日期后联动预览物流、签收、起租和到期日期。租期天数、日租金和订单金额不变。按天计租时，到期日为新起租日加上原租期天数减 1 天。</p>
+<b>确认生效</b><p>每次确认修改后，系统均以最新起租日更新订单、各期关联账单租期及应还款日期。返回订单详情后展示最新日期，运营审核完成前可再次打开日历。</p>
 <h2>关联账单租期同步</h2>
 <b>同步范围</b><p>美团小程序或支付宝闪租用户确认改期后，以订单编号匹配该订单的全部租赁账单。已生成的各期账单（含已支付、待支付账单）同步更新租期。尚未生成的账单按更新后的租期计划生成。同一用户的其他订单不受影响。</p>
 <b>各期起止日期</b><p>首期起租日与订单新起租日一致。多期订单以新起租日为基准，按原分期规则重新计算每期的起租日和到期日。相邻两期首尾衔接，末期到期日与订单到期日一致。订单租期、账单期数及各期金额保持不变。</p>
@@ -136,13 +137,13 @@ body:has(#prd[open]){overflow:hidden}
 <ul><li>第 1 期由 2026-10-25 至 2026-11-24 调整为 2026-10-28 至 2026-11-27。</li><li>第 2 期由 2026-11-25 至 2026-12-24 调整为 2026-11-28 至 2026-12-27。</li></ul>
 <b>展示与核对</b><p>小程序订单详情、账单页与运营后台应展示一致的租期。在运营后台进入“资产 → 账单管理 → 租赁账单”，按订单编号查询，在“账单信息”栏核对各期的期次和租期起止日期。</p>
 <b>应还款日期同步</b><p>起租日提前或推迟时，所有关联租赁账单（含已支付、待支付及待生成账单）均按原还款规则，依据新租期重新计算各期应还款日期。小程序与运营后台同步展示新日期。以上例中每期首日为应还款日，第 1 期由 2026-10-25 调整为 2026-10-28，第 2 期由 2026-11-25 调整为 2026-11-28。</p><b>支付信息</b><p>修改租期不改变已有支付状态、实际还款时间或支付流水，不重复扣款。</p>
-<h2>编辑期间商家接单</h2>
-<b>提交时商家已接单</b><p>拦截本次修改，保留原订单信息，刷新权限并提示联系商家。</p>
+<h2>提交时的状态校验</h2>
+<b>按操作分别校验</b><p>确认改期时以最新运营审核状态为准，使用新地址时以实际发货状态为准。编辑期间若对应权限已失效，保留原值，提示本次修改未保存并提供联系商家入口。仅完成运营审核不影响提交新地址。</p>
 <h2>验收场景</h2>
-<b>修改地址</b><p>未接单时更换本单地址，核对详情页收货信息及绿色“修改”入口。未选择新地址直接返回时，订单地址保持原值。</p>
-<b>修改起租日</b><p>美团和支付宝闪租从详情页选择跨月日期，确认后租期和金额保持不变，点击灰色按钮应提示改期次数已用完，不能再次打开日历，地址仍可修改。</p>
+<b>修改地址</b><p>分别在待审核、审核完成待发货时更换地址，均应成功。发货后点击灰色入口应提示订单已发货。</p>
+<b>修改起租日</b><p>运营审核完成前连续两次修改，核对订单和账单均以第二次结果为准。审核完成后点击灰色入口，应显示审核完成提示。</p>
 <b>核对关联账单</b><p>分别验证单期、多期订单提前和推迟起租的情况。按订单编号逐期核对小程序和后台，检查首期、后续各期及新生成账单的起止日期及应还款日期，覆盖跨月、月末和跨年。确认各期金额和支付记录未变。模拟其中一期更新失败，确认订单与全部账单仍显示原租期，各期应还款日期保持原值，用户可重新提交。</p>
-<b>接单状态变化</b><p>商家接单后核对待发货提示语，分别点击灰色地址和起租日入口，确认只弹出联系商家的提示，不进入编辑页。打开地址列表或日历后模拟商家接单，再点击“使用”或“确认”。订单应保留原值，本次操作不产生新的修改标签。</p>
+<b>编辑期间状态变化</b><p>打开日历后完成审核，确认时应拦截改期。打开地址列表后完成审核但未发货，仍可换址。若提交前已发货，换址应被拦截。</p>
 </div></div></div></dialog>
 <script>
 const paths={doc:'M5 3h14v10M5 3v18h8M9 8h6M9 12h3 M22 18a5 5 0 1 1-10 0 5 5 0 1 1 10 0M17 15v3l2 1',box:'M2 8l3-5h14l3 5v13H2zM2 8h20M15 8v6l2-1 2 1V8M6 17h3',pin:'M12 22S4 14 4 9a8 8 0 1 1 16 0c0 5-8 13-8 13M15 9a3 3 0 1 1-6 0 3 3 0 1 1 6 0',cal:'M3 5h18v16H3zM3 10h18M8 3v4M16 3v4M9 15l2 2 4-4',left:'M15 4l-8 8 8 8',right:'M9 4l8 8-8 8',reset:'M3 11a9 9 0 1 1 2 7M3 4v7h7',truck:'M2 17V5h13v12H8M15 9h4l3 5v3h-2M8 18a2 2 0 1 1-4 0 2 2 0 1 1 4 0M20 18a2 2 0 1 1-4 0 2 2 0 1 1 4 0'}
@@ -166,32 +167,32 @@ section.className=['mt','flash'][i]
 main.append(section)
 section.innerHTML=`<nav><strong><i>${mt?'美团':'支'}</i>${name}</strong><div class="switch"></div></nav><article><div class="scroll"></div><footer></footer></article>`
 const $=s=>section.querySelector(s),phone=$('article'),scroll=$('.scroll')
-let accepted=false,start=shift(base,[10,2][i]),addr=[mt?'张艺鸿':'陈琪','13800138000','广东省广州市黄埔区',mt?'科学大道18号':'科学大道18号芯大厦'],draft,month,mode='',reminded=false
+let reviewed=false,start=shift(base,[10,2][i]),addr=[mt?'张艺鸿':'陈琪','13800138000','广东省广州市黄埔区',mt?'科学大道18号':'科学大道18号芯大厦'],draft,month,mode='',reminded=false
 
-let dateChanged=false
+let shipped=false
 
 const earliest=shift(today,flash?2:3)
-const editable=()=>!accepted
+const editable=(field='address')=>field==='date'?!reviewed:!shipped
 const line=(k,v)=>`<div class="line">${k}<span>${v}</span></div>`
-const edit=(k,t)=>{const locked=accepted||(k==='date'&&dateChanged);return btn(locked?'locked'+k:k,t+icon('right'),locked?'edit locked':'edit')}
+const edit=(k,t)=>{const locked=!editable(k);return btn(locked?'locked'+k:k,t+icon('right'),locked?'edit locked':'edit')}
 function render(){
-const reviewing=flash&&!accepted
-scroll.classList.toggle('reviewing',reviewing)
-$('.switch').innerHTML=['未接单','已接单'].map((v,j)=>btn('state'+j,v,+accepted===j?'on':'')).join('')
+const reviewing=flash&&!reviewed
+scroll.classList.toggle('reviewing',reviewing);scroll.classList.toggle('sent',shipped)
+$('.switch').innerHTML=['待审核','待发货','已发货'].map((v,j)=>btn('state'+j,v,(shipped?2:reviewed?1:0)===j?'on':'')).join('')
 const end=shift(start,days-1),receive=shift(start,-1),back=shift(end,1)
 const dates=mt?`<div class="dates">${[start,end].map((d,j)=>`${j?'<em>'+days+'天</em>':''}<div>${icon('cal')}<span><b>预计${j?'归还':'起租'}日</b><br>${d}</span></div>`).join('')}</div>`:`<div class="timeline">${['签收','起租',days+'天','到期','归还'].map((v,j)=>'<div>'+(j===2?'<em>'+v+'</em>':'<b>'+v+'</b><span>'+[short(receive),start,'',end,short(back)][j]+'</span>')+'</div>').join('')}</div>`
 scroll.innerHTML=`<div class="top">${btn('back',icon('left'),'back','aria-label="返回"')}${mt?'':'<div><span class="star">'+(flash?'☆':'★')+'</span><span class="capsule">••• │ ◉</span></div>'}</div>
-<h2>${icon(accepted?'box':'doc')}${accepted?'待发货':'待审核'}${reviewing?'<small>🚀加速审核中</small>':''}</h2>
-<div class="desc">${accepted?'平台正在准备商品，尽快为您发货。':'订单预计会在48小时内审核发货，请您保持电话畅通。'}${reviewing?'<span>详情 '+icon('right')+'</span>':''}</div>
+<h2>${icon(reviewed?'box':'doc')}${shipped?'已发货':reviewed?'待发货':'待审核'}${reviewing?'<small>🚀加速审核中</small>':''}</h2>
+<div class="desc">${shipped?'商品已发货，请留意物流信息。':reviewed?'平台正在准备商品，尽快为您发货。':'订单预计会在48小时内审核发货，请您保持电话畅通。'}${reviewing?'<span>详情 '+icon('right')+'</span>':''}</div>
 ${flash?'<div class="card progress">'+['提交成功','完成认证','订单审核','商家发货'].map(s=>'<div><b>✓</b>'+s+'</div>').join('')+'</div>':''}
 <div class="card address">${icon('pin')}<div class="grow"><div class="row"><b style="overflow-wrap:anywhere">${escapeText(addr[0])}　${addr[1].slice(0,3)}****${addr[1].slice(-4)}</b>${edit('address','修改')}</div><p>${escapeText(addr[2]+addr[3])}</p></div></div>
-${flash?`<div class="card shipping"><b>${icon('truck')}　预计${short(receive)} ${reviewing?20:14}点前发货</b><div class="muted">此为预估时效，将尽快安排发货，如超时未发货可提醒商家发货。</div></div>`:''}
+${flash&&!shipped?`<div class="card shipping"><b>${icon('truck')}　预计${short(receive)} ${reviewing?20:14}点前发货</b><div class="muted">此为预估时效，将尽快安排发货，如超时未发货可提醒商家发货。</div></div>`:''}
 <div class="card"><div class="product"><img src="data:image/png;base64,${photos[i]}" alt=""><div class="grow"><b>${['富士 instax mini 11 拍立得一次性成像相机','0709执法仪'][i]}</b><div class="muted">${['租完归还 / 可续租 | 挂绳 ×1 | 单机 | 1件','固定租期 | 浅灰色 | 4g | 1件'][i]}</div><strong>¥${price}.00/天</strong></div></div>
 <div class="row rental"><b>租期信息</b>${edit('date','修改起租日')}</div>${dates}
 ${flash?'<div class="notice">签收、归还日不计入租期。请于到期次日中午12点前归还，逾期将按天自动续租并生成账单。</div>':''}</div>
 
 <div class="card fees">${line('商品租金',money)+line('运费','¥0.00')+(mt?'':line('店铺优惠券','−¥0.00')+line('平台优惠券','−¥0.00'))+line('配送方式',(mt?'顺丰速运':'安世通快递')+' | 寄出包邮 | 归还自付')}<div class="total row"><b>合计</b><strong>${money}</strong></div></div><div class="card">备注</div>`
-$('footer').innerHTML=(flash&&accepted?btn('more','更多','more','disabled'):'')+btn('contact','联系商家')+(reviewing?btn('cancel','取消订单','','disabled'):flash?btn('remind',reminded?'已提醒':'提醒发货')+btn('bill','查看账单','','disabled'):'')
+$('footer').innerHTML=(flash&&reviewed?btn('more','更多','more','disabled'):'')+btn('contact','联系商家')+(reviewing?btn('cancel','取消订单','','disabled'):flash?(shipped?'':btn('remind',reminded?'已提醒':'提醒发货'))+btn('bill','查看账单','','disabled'):'')
 }
 function close(){$('.mask')?.remove();mode='';scroll.inert=$('footer').inert=false}
 function toast(t){$('.toast')?.remove();const el=document.createElement('div');el.className='toast';el.role='status';el.textContent=t;phone.append(el);setTimeout(()=>el.remove(),2200)}
@@ -200,13 +201,17 @@ close();$('.toast')?.remove();mode=id;scroll.inert=$('footer').inert=true
 phone.insertAdjacentHTML('beforeend',`<div class="mask"><div class="sheet" role="dialog" aria-label="${title}"><h3>${title}${btn('close','×','close','aria-label="关闭"')}</h3>${content}</div></div>`)
 $('.close').focus({preventScroll:true})
 }
-function guard(){
-if(editable())return true
-sheet('blocked','商家已接单','<p>本次修改未保存。商家已接单，无法自行修改，如需调整，请联系商家。</p>'+btn('contact','联系商家','primary'))
+function lockedNotice(field,failed=false){
+const date=field==='date',title=date?'运营审核已完成':'订单已发货'
+sheet(failed?'blocked':'locked',title,'<p>'+(failed?'本次修改未保存。':'')+'无法自行修改'+(date?'起租日':'收货地址')+'。如需调整，请联系商家。</p>'+btn('contact','联系商家','primary'))
+}
+function guard(field='address'){
+if(editable(field))return true
+lockedNotice(field,true)
 return false
 }
 function calendar(){
-sheet('date','选择起租日',`<div class="shippingTip">本单起租日仅可修改 1 次，确认后无法再次修改。</div>
+sheet('date','选择起租日',`<div class="shippingTip">运营审核完成前可多次修改起租日，审核完成后将无法自行修改。</div>
 <b style="text-align:center;font-size:13px;margin:9px 0">最早可选 ${earliest}，租期和租金不变</b>
 <div class="grid week">${[...'日一二三四五六'].map(v=>'<span>'+v+'</span>').join('')}</div>
 <div class="months"></div><div class="summary"><div class="row"><b>预估租期　共${days}天</b><b class="red">¥${price}.00/天</b></div>
@@ -291,15 +296,15 @@ if(e.target.matches('.mask'))return close()
 const b=e.target.closest('button');if(!b||b.disabled)return
 const a=b.dataset.act
 if(a==='lockedaddress'||a==='lockeddate'){
-if(!accepted&&a==='lockeddate')return sheet('limit','改期次数已用完','<p>本单已用完 1 次改期机会，如需调整，请联系商家。</p>'+btn('contact','联系商家','primary'))
-const field=a==='lockedaddress'?'收货地址':'起租日'
-return sheet('locked','商家已接单','<p>您已无法自行修改'+field+'，如需调整，请联系商家。</p>'+btn('contact','联系商家','primary'))
+return lockedNotice(a==='lockeddate'?'date':'address')
+
+
 }
 if(a.startsWith('state')){
-accepted=a==='state1';render()
+reviewed=a!=='state0';shipped=a==='state2';render()
 
-if(mode==='limit'&&accepted)close()
-if((mode==='blocked'||mode==='locked')&&!accepted)close()
+
+if(mode==='locked'||mode==='blocked')close()
 return
 }
 if(a==='close')return close()
@@ -342,9 +347,9 @@ book.unshift(saved)
 if($('.bookbody input[type=checkbox]').checked)preferred=saved
 listAddresses();toast('地址已保存，点击“使用”替换订单地址')
 }
-if(a==='date'&&!dateChanged&&guard()){draft=start;month=start.slice(0,7);calendar()}
+if(a==='date'&&guard('date')){draft=start;month=start.slice(0,7);calendar()}
 if(/^\d{4}-/.test(a)&&mode==='date'&&a>=earliest){draft=a;preview()}
-if(a==='saveDate'&&mode==='date'&&!dateChanged&&draft!==start&&draft>=earliest&&guard()){start=draft;dateChanged=true;close();render();toast('起租日已修改')}
+if(a==='saveDate'&&mode==='date'&&draft!==start&&draft>=earliest&&guard('date')){start=draft;close();render();toast('起租日已修改')}
 if(a==='contact')sheet('contact','联系商家','<p>请向商家提供订单信息和需要修改的内容。商家可按原有规则处理。</p>'+btn('close','我知道了','primary'))
 
 if(a==='remind'){reminded=true;b.textContent='已提醒';toast('已模拟提醒商家发货')}
