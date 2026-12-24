@@ -127,7 +127,6 @@ body:has(#prd[open]){overflow:hidden}
 <b>核对当前订单</b><p>顶部展示本单当前收货人、脱敏手机号和完整地址，并提示“变更收货地址可能影响发货进度。”</p>
 <b>替换本单地址</b><p>复用线上地址管理页，地址簿功能不在本次改造范围内。用户选择其他地址并点击“使用”后，系统校验发货状态，校验通过后更新本单收货信息并返回订单详情。</p>
 <h2>选择起租日</h2>
-<b>日历提示</b><p>运营审核完成前可多次修改起租日，审核完成后将无法自行修改。</p>
 <b>日期与费用</b><p>可选日期及全部限制条件沿用线上现有起租日选择规则，不可选日期置灰。选择新日期后联动预览物流、签收、起租和到期日期。租期天数、日租金和订单金额不变。按天计租时，到期日为新起租日加上原租期天数减 1 天。</p>
 <b>确认生效</b><p>每次确认修改后，系统均以最新起租日更新订单、各期关联账单租期及应还款日期。返回订单详情后展示最新日期，运营审核完成前可再次打开日历。</p>
 <h2>关联账单租期同步</h2>
@@ -211,7 +210,7 @@ lockedNotice(field,true)
 return false
 }
 function calendar(){
-sheet('date','选择起租日',`<div class="shippingTip">运营审核完成前可多次修改起租日，审核完成后将无法自行修改。</div>
+sheet('date','选择起租日',`
 <b style="text-align:center;font-size:13px;margin:9px 0">最早可选 ${earliest}，租期和租金不变</b>
 <div class="grid week">${[...'日一二三四五六'].map(v=>'<span>'+v+'</span>').join('')}</div>
 <div class="months"></div><div class="summary"><div class="row"><b>预估租期　共${days}天</b><b class="red">¥${price}.00/天</b></div>
